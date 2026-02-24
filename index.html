@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Современная стоматология: лечение, гигиена, имплантация. Запись онлайн за 1 минуту." />
+  <title>Стоматология «BrightSmile» — запись онлайн</title>
+
+  <style>
+    /* ======================
+      Design system (mobile-first)
+    ====================== */
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.08);
+      --stroke: rgba(255,255,255,0.12);
+      --text: rgba(255,255,255,0.90);
+      --muted: rgba(255,255,255,0.70);
+      --muted2: rgba(255,255,255,0.55);
+      --accent: #4dd0e1;
+      --accent2: #7c4dff;
+      --ok: #55efc4;
+      --warn: #ffd166;
+      --danger: #ff6b6b;
+
+      --shadow: 0 18px 55px rgba(0,0,0,0.38);
+      --radius: 18px;
+      --radius2: 14px;
+
+      --max: 1120px;
+      --pad: 16px;
+
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(800px 500px at 10% 10%, rgba(124,77,255,0.25), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(77,208,225,0.22), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, rgba(85,239,196,0.10), transparent 55%),
+        var(--bg);
+      line-height:1.4;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button, input, textarea, select{ font:inherit; color:inherit; }
+    img{ max-width:100%; display:block; }
+
+    .container{
+      width:100%;
+      max-width: var(--max);
+      margin:0 auto;
+      padding: 0 var(--pad);
+    }
+
+    /* ======================
+      Header
+    ====================== */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(11,18,32,0.88), rgba(11,18,32,0.55));
+      border-bottom: 1px solid var(--stroke);
+    }
+    .header__inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 0;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.9), rgba(255,255,255,0.2) 40%, rgba(77,208,225,0.25) 70%, rgba(124,77,255,0.15));
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      position:relative;
+      flex:0 0 auto;
+    }
+    .logo::after{
+      content:"";
+      position:absolute;
+      inset:9px;
+      border-radius:10px;
+      border: 2px solid rgba(255,255,255,0.55);
+      transform: rotate(12deg);
+      opacity:0.55;
+    }
+    .brand__txt{ min-width:0; }
+    .brand__name{
+      font-weight:800;
+      letter-spacing:0.2px;
+      font-size: 14px;
+      line-height:1.1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .brand__tag{
+      font-size:12px;
+      color: var(--muted2);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .nav{
+      display:none;
+      gap:16px;
+      align-items:center;
+    }
+    .nav a{
+      color: var(--muted);
+      font-size:13px;
+      padding:8px 10px;
+      border-radius:12px;
+      transition: 0.18s ease;
+    }
+    .nav a:hover{ background: rgba(255,255,255,0.06); color: var(--text); }
+    .nav a[aria-current="page"]{ color: var(--text); background: rgba(255,255,255,0.08); }
+
+    .header__actions{
+      display:flex; gap:10px; align-items:center;
+    }
+
+    .btn{
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn:hover{ background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.22); }
+    .btn--primary{
+      background: linear-gradient(135deg, rgba(77,208,225,0.95), rgba(124,77,255,0.92));
+      border-color: rgba(255,255,255,0.25);
+      color: #06101e;
+      font-weight:700;
+    }
+    .btn--primary:hover{ filter: brightness(1.05); }
+    .btn--ghost{
+      background: transparent;
+      border-color: rgba(255,255,255,0.12);
+      color: var(--muted);
+    }
+
+    .icon{
+      width:18px; height:18px; display:inline-block;
+    }
+    .hamburger{
+      width:40px; height:40px;
+      border-radius:14px;
+      display:inline-grid; place-items:center;
+    }
+
+    /* ======================
+      Mobile menu
+    ====================== */
+    .drawer{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,0.55);
+      display:none;
+      z-index:200;
+    }
+    .drawer[aria-hidden="false"]{ display:block; }
+    .drawer__panel{
+      position:absolute;
+      top:0; right:0;
+      height:100%;
+      width:min(360px, 92vw);
+      background: rgba(11,18,32,0.92);
+      border-left: 1px solid var(--stroke);
+      backdrop-filter: blur(16px);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transform: translateX(0);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .drawer__top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding-bottom:8px;
+      border-bottom: 1px solid var(--stroke);
+    }
+    .drawer__nav{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      padding-top: 8px;
+    }
+    .drawer__nav a{
+      padding: 12px 12px;
+      border-radius: 14px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.04);
+    }
+    .drawer__nav a:hover{ color: var(--text); border-color: rgba(255,255,255,0.12); }
+    .drawer__footer{
+      margin-top:auto;
+      display:grid;
+      gap:10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--stroke);
+    }
+    .pill{
+      display:flex; gap:10px; align-items:center;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .pill strong{ color: var(--text); font-weight:700; }
+
+    /* ======================
+      Hero
+    ====================== */
+    main{ padding-bottom: 96px; } /* room for bottom CTA on mobile */
+
+    .hero{
+      padding: 18px 0 10px;
+    }
+    .hero__grid{
+      display:grid;
+      gap:16px;
+      align-items:start;
+    }
+    .hero__card{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero__content{
+      padding: 18px;
+      display:grid;
+      gap: 14px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      background: rgba(77,208,225,0.10);
+      border: 1px solid rgba(77,208,225,0.25);
+      color: rgba(255,255,255,0.88);
+      font-size:12px;
+    }
+    h1{
+      margin:0;
+      font-size: 28px;
+      line-height:1.1;
+      letter-spacing:-0.6px;
+    }
+    .lead{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .hero__cta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .meta{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top: 4px;
+    }
+    .stat{
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    .stat__k{ font-size:12px; color: var(--muted2); }
+    .stat__v{ font-size:14px; font-weight:800; margin-top:4px; }
+
+    .hero__visual{
+      position:relative;
+      min-height: 220px;
+      background:
+        radial-gradient(500px 300px at 20% 10%, rgba(77,208,225,0.25), transparent 60%),
+        radial-gradient(600px 350px at 80% 40%, rgba(124,77,255,0.22), transparent 65%),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .hero__visual::before{
+      content:"";
+      position:absolute;
+      inset: 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      opacity:0.7;
+    }
+    .floating-cards{
+      position:absolute;
+      inset: 0;
+      padding: 16px;
+      display:grid;
+      gap: 10px;
+      align-content: center;
+    }
+    .mini{
+      border-radius: 16px;
+      background: rgba(11,18,32,0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      padding: 12px;
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+      max-width: 320px;
+    }
+    .mini:nth-child(2){ justify-self:end; max-width: 300px; }
+    .mini__t{ font-weight:800; font-size:13px; }
+    .mini__d{ color: var(--muted); font-size:12px; margin-top:2px; }
+
+    /* ======================
+      Sections
+    ====================== */
+    section{ padding: 18px 0; }
+    .section__head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px;
+      margin-bottom: 12px;
+    }
+    h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:-0.2px;
+    }
+    .section__sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 58ch;
+    }
+
+    .grid{
+      display:grid;
+      gap: 12px;
+    }
+    .card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 14px;
+    }
+    .card--soft{
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.10);
+    }
+    .card__top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 8px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.82);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .card h3{
+      margin:0;
+      font-size: 15px;
+      letter-spacing:-0.2px;
+    }
+    .card p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .service__meta{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .tag{
+      font-size:12px;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    /* Doctors */
+    .doc{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .avatar{
+      width:52px; height:52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(77,208,225,0.35), rgba(124,77,255,0.25));
+      border: 1px solid rgba(255,255,255,0.16);
+      position:relative;
+      flex:0 0 auto;
+      overflow:hidden;
+    }
+    .avatar::after{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.65), transparent 55%);
+      transform: rotate(25deg);
+      opacity:0.55;
+    }
+    .doc__name{ font-weight:900; font-size: 14px; margin:0; }
+    .doc__role{ margin:3px 0 0; color: var(--muted); font-size: 12px; }
+    .doc__line{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Pricing */
+    .price{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:12px;
+    }
+    .price__val{
+      font-weight:900;
+      font-size: 16px;
+      letter-spacing:-0.2px;
+      white-space:nowrap;
+    }
+    .price__hint{ font-size: 12px; color: var(--muted2); margin-top:3px; }
+
+    /* Reviews slider */
+    .slider{
+      position:relative;
+      overflow:hidden;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+    }
+    .slider__track{
+      display:flex;
+      transition: transform 0.35s ease;
+      will-change: transform;
+    }
+    .slide{
+      min-width: 100%;
+      padding: 14px;
+    }
+    .review__top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      margin-bottom: 8px;
+    }
+    .stars{
+      color: var(--warn);
+      font-size: 14px;
+      letter-spacing: 1px;
+      user-select:none;
+    }
+    .review__name{ margin:0; font-weight:900; font-size: 13px; }
+    .review__text{ margin:8px 0 0; color: var(--muted); font-size: 13px; }
+    .slider__controls{
+      display:flex; gap:10px; justify-content:space-between;
+      margin-top: 10px;
+      align-items:center;
+    }
+    .dots{ display:flex; gap:6px; }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: rgba(255,255,255,0.20);
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor:pointer;
+    }
+    .dot[aria-current="true"]{ background: rgba(77,208,225,0.85); }
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      gap:10px;
+    }
+    .faq details{
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 12px 12px;
+    }
+    .faq summary{
+      cursor:pointer;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      font-weight:800;
+      font-size: 14px;
+    }
+    .faq summary::-webkit-details-marker{ display:none; }
+    .faq .chev{
+      width: 18px; height: 18px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      flex:0 0 auto;
+      transition: transform 0.2s ease;
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+    .faq .ans{
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    /* Contact */
+    .contact{
+      display:grid;
+      gap:12px;
+    }
+    .form{
+      display:grid;
+      gap:10px;
+    }
+    .field{
+      display:grid;
+      gap:6px;
+    }
+    .label{
+      font-size: 12px;
+      color: var(--muted2);
+    }
+    .input, .textarea, .select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      outline:none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .input:focus, .textarea:focus, .select:focus{
+      border-color: rgba(77,208,225,0.65);
+      background: rgba(255,255,255,0.08);
+    }
+    .textarea{ min-height: 96px; resize: vertical; }
+    .help{
+      font-size: 12px;
+      color: var(--muted2);
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+    }
+    .help .dotok{
+      width:8px; height:8px; margin-top:5px;
+      border-radius:999px;
+      background: rgba(85,239,196,0.9);
+      box-shadow: 0 0 0 5px rgba(85,239,196,0.12);
+      flex:0 0 auto;
+    }
+    .error{
+      font-size:12px;
+      color: rgba(255,107,107,0.95);
+      display:none;
+    }
+    .field.is-invalid .error{ display:block; }
+    .field.is-invalid .input,
+    .field.is-invalid .textarea,
+    .field.is-invalid .select{
+      border-color: rgba(255,107,107,0.7);
+    }
+
+    /* Footer */
+    footer{
+      padding: 18px 0 24px;
+      color: var(--muted2);
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+      margin-top: 10px;
+    }
+    .footer__grid{
+      display:grid; gap:10px;
+    }
+    .smalllinks{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .smalllinks a{
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    /* ======================
+      Bottom mobile CTA bar
+    ====================== */
+    .bottom-cta{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      z-index:120;
+      padding: 10px var(--pad);
+      background: linear-gradient(to top, rgba(11,18,32,0.92), rgba(11,18,32,0.55));
+      border-top: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(14px);
+    }
+    .bottom-cta__inner{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .bottom-cta__left{
+      min-width:0;
+      display:grid;
+    }
+    .bottom-cta__title{
+      font-weight:900;
+      font-size: 13px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .bottom-cta__sub{
+      font-size: 12px;
+      color: var(--muted2);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    /* ======================
+      Modal
+    ====================== */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      z-index:300;
+      background: rgba(0,0,0,0.55);
+      padding: 16px;
+    }
+    .modal[aria-hidden="false"]{ display:grid; place-items:center; }
+    .modal__panel{
+      width: min(560px, 100%);
+      border-radius: 20px;
+      background: rgba(11,18,32,0.92);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow:hidden;
+    }
+    .modal__head{
+      padding: 14px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .modal__title{
+      margin:0;
+      font-weight:900;
+      font-size: 14px;
+    }
+    .modal__body{
+      padding: 14px;
+      display:grid;
+      gap: 10px;
+    }
+    .modal__actions{
+      padding: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+
+    /* ======================
+      Utilities & a11y
+    ====================== */
+    .sr-only{
+      position:absolute !important;
+      width:1px; height:1px;
+      padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0);
+      white-space:nowrap; border:0;
+    }
+    :focus-visible{
+      outline: 3px solid rgba(77,208,225,0.55);
+      outline-offset: 2px;
+      border-radius: 14px;
+    }
+
+    /* ======================
+      Desktop enhancements
+    ====================== */
+    @media (min-width: 920px){
+      :root{ --pad: 20px; }
+      .nav{ display:flex; }
+      .hamburger{ display:none; }
+      main{ padding-bottom: 28px; }
+      .bottom-cta{ display:none; }
+      .hero__grid{
+        grid-template-columns: 1.1fr 0.9fr;
+        gap:16px;
+        align-items:stretch;
+      }
+      h1{ font-size: 40px; }
+      .lead{ font-size: 15px; }
+      .grid--3{ grid-template-columns: repeat(3, 1fr); }
+      .grid--2{ grid-template-columns: repeat(2, 1fr); }
+      .hero__visual{ min-height: 100%; }
+      .floating-cards{ padding: 22px; }
+      section{ padding: 26px 0; }
+      h2{ font-size: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="container">
+      <div class="header__inner">
+        <a class="brand" href="#top" aria-label="На главную">
+          <span class="logo" aria-hidden="true"></span>
+          <span class="brand__txt">
+            <div class="brand__name">BrightSmile</div>
+            <div class="brand__tag">Стоматология • без боли • честные цены</div>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#services">Услуги</a>
+          <a href="#doctors">Врачи</a>
+          <a href="#prices">Цены</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--ghost" href="tel:+74951234567" aria-label="Позвонить в клинику">
+            <span aria-hidden="true">📞</span><span>Позвонить</span>
+          </a>
+          <button class="btn btn--primary" type="button" data-open-modal="appointment">
+            <span aria-hidden="true">🗓️</span><span>Записаться</span>
+          </button>
+
+          <button class="btn hamburger" type="button" aria-label="Открыть меню" data-open-drawer>
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" aria-hidden="true" role="dialog" aria-label="Меню" data-drawer>
+    <div class="drawer__panel" role="document">
+      <div class="drawer__top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+            <div class="brand__name">BrightSmile</div>
+            <div class="brand__tag">Запись за 1 минуту</div>
+          </div>
+        </div>
+        <button class="btn btn--ghost" type="button" data-close-drawer aria-label="Закрыть меню">✕</button>
+      </div>
+
+      <nav class="drawer__nav" aria-label="Навигация в меню">
+        <a href="#services" data-drawer-link>Услуги</a>
+        <a href="#doctors" data-drawer-link>Врачи</a>
+        <a href="#prices" data-drawer-link>Цены</a>
+        <a href="#reviews" data-drawer-link>Отзывы</a>
+        <a href="#faq" data-drawer-link>FAQ</a>
+        <a href="#contact" data-drawer-link>Контакты</a>
+      </nav>
+
+      <div class="drawer__footer">
+        <div class="pill">
+          <span aria-hidden="true">🕒</span>
+          <div><strong>Сегодня</strong> есть слоты на консультацию</div>
+        </div>
+        <a class="btn btn--primary" href="#contact" data-drawer-link>
+          <span aria-hidden="true">✅</span> Быстрая запись
+        </a>
+        <a class="btn" href="tel:+74951234567">
+          <span aria-hidden="true">📞</span> +7 (495) 123-45-67
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid hero__card">
+          <div class="hero__content">
+            <div class="badge">
+              <span aria-hidden="true">✨</span>
+              <span>План лечения за 15 минут • фиксируем цену до старта</span>
+            </div>
+
+            <h1>Стоматология, где понятно, спокойно и без сюрпризов</h1>
+            <p class="lead">
+              Объясняем простыми словами, показываем снимки, предлагаем варианты. Запись онлайн — без звонков и ожиданий.
+            </p>
+
+            <div class="hero__cta">
+              <button class="btn btn--primary" type="button" data-open-modal="appointment">
+                <span aria-hidden="true">🗓️</span> Записаться на приём
+              </button>
+              <a class="btn" href="#prices">
+                <span aria-hidden="true">💳</span> Смотреть цены
+              </a>
+            </div>
+
+            <div class="meta" aria-label="Преимущества">
+              <div class="stat">
+                <div class="stat__k">Время записи</div>
+                <div class="stat__v">~ 60 секунд</div>
+              </div>
+              <div class="stat">
+                <div class="stat__k">Гарантия</div>
+                <div class="stat__v">до 2 лет</div>
+              </div>
+              <div class="stat">
+                <div class="stat__k">Рейтинг</div>
+                <div class="stat__v">4.9/5</div>
+              </div>
+              <div class="stat">
+                <div class="stat__k">Опыт врачей</div>
+                <div class="stat__v">10+ лет</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual" aria-hidden="true">
+            <div class="floating-cards">
+              <div class="mini">
+                <div>🦷</div>
+                <div>
+                  <div class="mini__t">Безболезненно</div>
+                  <div class="mini__d">Анестезия + аккуратные протоколы</div>
+                </div>
+              </div>
+              <div class="mini">
+                <div>📷</div>
+                <div>
+                  <div class="mini__t">Прозрачность</div>
+                  <div class="mini__d">Покажем снимки и объясним план</div>
+                </div>
+              </div>
+              <div class="mini">
+                <div>🧾</div>
+                <div>
+                  <div class="mini__t">Честная смета</div>
+                  <div class="mini__d">Фиксируем стоимость до начала</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Услуги</h2>
+            <p class="section__sub">Собрали популярные направления. Выбери цель — и запишись в 2 клика.</p>
+          </div>
+          <a class="btn btn--ghost" href="#contact">Нужен совет →</a>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card card--soft">
+            <div class="card__top">
+              <h3>Лечение кариеса</h3>
+              <span class="chip">от 3 900 ₽</span>
+            </div>
+            <p>Щадящие методики, пломбы под цвет зуба, фото “до/после”.</p>
+            <div class="service__meta">
+              <span class="tag">30–60 мин</span>
+              <span class="tag">без боли</span>
+              <span class="tag">под микроскопом</span>
+            </div>
+          </article>
+
+          <article class="card card--soft">
+            <div class="card__top">
+              <h3>Профгигиена</h3>
+              <span class="chip">от 4 500 ₽</span>
+            </div>
+            <p>Ультразвук + AirFlow + полировка. Подбор ухода дома.</p>
+            <div class="service__meta">
+              <span class="tag">45–60 мин</span>
+              <span class="tag">осветление</span>
+              <span class="tag">безопасно</span>
+            </div>
+          </article>
+
+          <article class="card card--soft">
+            <div class="card__top">
+              <h3>Имплантация</h3>
+              <span class="chip">от 29 900 ₽</span>
+            </div>
+            <p>3D-планирование, понятные этапы и сроки, гарантия.</p>
+            <div class="service__meta">
+              <span class="tag">КТ + план</span>
+              <span class="tag">под ключ</span>
+              <span class="tag">сопровождение</span>
+            </div>
+          </article>
+
+          <article class="card card--soft">
+            <div class="card__top">
+              <h3>Виниры / эстетика</h3>
+              <span class="chip">от 18 900 ₽</span>
+            </div>
+            <p>Улыбка “как на референсе”: примерка, подбор формы и цвета.</p>
+            <div class="service__meta">
+              <span class="tag">цифровой дизайн</span>
+              <span class="tag">примерка</span>
+              <span class="tag">натурально</span>
+            </div>
+          </article>
+
+          <article class="card card--soft">
+            <div class="card__top">
+              <h3>Ортодонтия</h3>
+              <span class="chip">от 79 000 ₽</span>
+            </div>
+            <p>Элайнеры и брекеты. Контроль прогресса и комфортные визиты.</p>
+            <div class="service__meta">
+              <span class="tag">элайнеры</span>
+              <span class="tag">брекеты</span>
+              <span class="tag">рассрочка</span>
+            </div>
+          </article>
+
+          <article class="card card--soft">
+            <div class="card__top">
+              <h3>Детский приём</h3>
+              <span class="chip">от 2 500 ₽</span>
+            </div>
+            <p>Адаптация, бережная чистка, лечение без стресса.</p>
+            <div class="service__meta">
+              <span class="tag">дружелюбно</span>
+              <span class="tag">адаптация</span>
+              <span class="tag">подарок</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors -->
+    <section id="doctors">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Врачи</h2>
+            <p class="section__sub">Команда, которая объясняет и заботится. Можно выбрать специалиста.</p>
+          </div>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <div class="doc">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <p class="doc__name">Анна Лебедева</p>
+                <p class="doc__role">Терапевт • микроскоп</p>
+              </div>
+            </div>
+            <div class="doc__line">
+              <span>🧠 12 лет опыта</span>
+              <span>🦷 лечение без боли</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="doc">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <p class="doc__name">Илья Смирнов</p>
+                <p class="doc__role">Хирург-имплантолог</p>
+              </div>
+            </div>
+            <div class="doc__line">
+              <span>🧩 900+ имплантов</span>
+              <span>📷 3D-планирование</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="doc">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <p class="doc__name">Мария Козлова</p>
+                <p class="doc__role">Ортодонт</p>
+              </div>
+            </div>
+            <div class="doc__line">
+              <span>🧷 элайнеры/брекеты</span>
+              <span>📈 контроль прогресса</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section id="prices">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Цены</h2>
+            <p class="section__sub">Ориентиры по популярным услугам. Точную смету фиксируем после осмотра.</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-open-modal="appointment">
+            🗓️ Записаться
+          </button>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="price">
+              <div>
+                <h3>Консультация + план</h3>
+                <p>Снимки, варианты лечения, сроки и смета.</p>
+              </div>
+              <div>
+                <div class="price__val">0–1 500 ₽</div>
+                <div class="price__hint">зависит от диагностики</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="price">
+              <div>
+                <h3>Пломба (кариес)</h3>
+                <p>С анестезией, подбор оттенка.</p>
+              </div>
+              <div>
+                <div class="price__val">от 3 900 ₽</div>
+                <div class="price__hint">за 1 зуб</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="price">
+              <div>
+                <h3>Профгигиена</h3>
+                <p>Ультразвук + AirFlow + полировка.</p>
+              </div>
+              <div>
+                <div class="price__val">от 4 500 ₽</div>
+                <div class="price__hint">комплекс</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="price">
+              <div>
+                <h3>Имплант (установка)</h3>
+                <p>КТ, планирование, хирургический этап.</p>
+              </div>
+              <div>
+                <div class="price__val">от 29 900 ₽</div>
+                <div class="price__hint">без коронки</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="section__sub" style="margin-top:10px;">
+          💡 Хочешь “как будет выглядеть результат”? Врач покажет примеры и варианты, не продавая лишнего.
+        </p>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Отзывы</h2>
+            <p class="section__sub">Коротко и по делу — что людям понравилось.</p>
+          </div>
+        </div>
+
+        <div class="slider" aria-label="Слайдер отзывов">
+          <div class="slider__track" data-track>
+            <article class="slide">
+              <div class="review__top">
+                <div>
+                  <p class="review__name">Екатерина</p>
+                  <div class="stars" aria-label="Рейтинг 5 из 5">★★★★★</div>
+                </div>
+                <span class="chip">Лечение</span>
+              </div>
+              <p class="review__text">Показали снимок, объяснили варианты, цена совпала со сметой. Быстро и аккуратно.</p>
+            </article>
+
+            <article class="slide">
+              <div class="review__top">
+                <div>
+                  <p class="review__name">Алексей</p>
+                  <div class="stars" aria-label="Рейтинг 5 из 5">★★★★★</div>
+                </div>
+                <span class="chip">Гигиена</span>
+              </div>
+              <p class="review__text">Чистка без дискомфорта, дали понятный план ухода. Реально заметно лучше.</p>
+            </article>
+
+            <article class="slide">
+              <div class="review__top">
+                <div>
+                  <p class="review__name">Марина</p>
+                  <div class="stars" aria-label="Рейтинг 5 из 5">★★★★★</div>
+                </div>
+                <span class="chip">Ортодонт</span>
+              </div>
+              <p class="review__text">Элайнеры подобрали по бюджету, на каждом визите всё объясняют. Очень человечески.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="slider__controls">
+          <button class="btn" type="button" data-prev aria-label="Предыдущий отзыв">←</button>
+          <div class="dots" aria-label="Индикаторы">
+            <button class="dot" type="button" data-dot="0" aria-current="true" aria-label="Отзыв 1"></button>
+            <button class="dot" type="button" data-dot="1" aria-current="false" aria-label="Отзыв 2"></button>
+            <button class="dot" type="button" data-dot="2" aria-current="false" aria-label="Отзыв 3"></button>
+          </div>
+          <button class="btn" type="button" data-next aria-label="Следующий отзыв">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>FAQ</h2>
+            <p class="section__sub">Ответы на частые вопросы — чтобы снять тревогу заранее.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>
+              Это точно не будет больно?
+              <span class="chev" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="ans">
+              Подбираем анестезию под человека, работаем аккуратно и по протоколу. Если тревожно — заранее обсудим, что будем делать шаг за шагом.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Сколько займет визит?
+              <span class="chev" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="ans">
+              Консультация обычно 20–40 минут. Лечение — 30–90 минут в зависимости от задачи. В записи можно выбрать удобный слот.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Можно рассрочку?
+              <span class="chev" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="ans">
+              Да, для больших планов (ортодонтия, имплантация) обычно доступна рассрочка. Уточним условия на консультации.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Form -->
+    <section id="contact">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2>Запись и контакты</h2>
+            <p class="section__sub">Оставь заявку — перезвоним (или напишем) и подтвердим время.</p>
+          </div>
+        </div>
+
+        <div class="contact grid grid--2">
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Оставить заявку</h3>
+
+            <form class="form" id="leadForm" novalidate>
+              <div class="field" data-field="name">
+                <label class="label" for="name">Имя</label>
+                <input class="input" id="name" name="name" autocomplete="name" placeholder="Например, Миша" required minlength="2" />
+                <div class="error">Введите имя (минимум 2 символа).</div>
+              </div>
+
+              <div class="field" data-field="phone">
+                <label class="label" for="phone">Телефон</label>
+                <input class="input" id="phone" name="phone" inputmode="tel" autocomplete="tel"
+                       placeholder="+7 (___) ___-__-__" required />
+                <div class="error">Проверьте номер телефона.</div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="topic">Что нужно?</label>
+                <select class="select" id="topic" name="topic">
+                  <option value="consult">Консультация</option>
+                  <option value="treat">Лечение</option>
+                  <option value="hygiene">Гигиена</option>
+                  <option value="implant">Имплантация</option>
+                  <option value="ortho">Ортодонт</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="comment">Комментарий (необязательно)</label>
+                <textarea class="textarea" id="comment" name="comment" placeholder="Например: боюсь уколов, хочу вечером"></textarea>
+              </div>
+
+              <div class="help">
+                <span class="dotok" aria-hidden="true"></span>
+                <span>Не спамим. 1 сообщение/звонок для подтверждения времени.</span>
+              </div>
+
+              <button class="btn btn--primary" type="submit">
+                ✅ Отправить заявку
+              </button>
+
+              <p class="section__sub" id="formStatus" role="status" aria-live="polite" style="margin:0;"></p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Как нас найти</h3>
+            <p style="margin:0; color:var(--muted); font-size:13px;">
+              📍 Москва, ул. Примерная, 10 <br/>
+              🕒 Пн–Сб 09:00–21:00 <br/>
+              📞 <a href="tel:+74951234567" class="chip" style="display:inline-flex;margin-top:10px;">+7 (495) 123-45-67</a>
+            </p>
+
+            <div class="card card--soft" style="margin-top:12px;">
+              <div class="card__top">
+                <h3>Что взять на первый визит</h3>
+                <span class="chip">список</span>
+              </div>
+              <p>Паспорт, если есть — снимки/выписки. Всё остальное сделаем на месте.</p>
+            </div>
+
+            <div class="card card--soft" style="margin-top:12px;">
+              <div class="card__top">
+                <h3>Срочно?</h3>
+                <span class="chip" style="border-color: rgba(255,209,102,0.35); background: rgba(255,209,102,0.10);">экстренно</span>
+              </div>
+              <p>Позвони — постараемся найти ближайшее окно сегодня.</p>
+              <a class="btn" href="tel:+74951234567" style="margin-top:10px; width:100%; justify-content:center;">
+                📞 Позвонить сейчас
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer__grid">
+          <div>© <span id="year"></span> BrightSmile. Информация на сайте не является публичной офертой.</div>
+          <div class="smalllinks">
+            <a href="#top">Наверх</a>
+            <a href="#services">Услуги</a>
+            <a href="#contact">Запись</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Bottom CTA (mobile) -->
+  <div class="bottom-cta" role="region" aria-label="Быстрая запись">
+    <div class="bottom-cta__inner">
+      <div class="bottom-cta__left">
+        <div class="bottom-cta__title">Записаться за 1 минуту</div>
+        <div class="bottom-cta__sub">Подтвердим время по телефону/мессенджеру</div>
+      </div>
+      <button class="btn btn--primary" type="button" data-open-modal="appointment">🗓️ Запись</button>
+    </div>
+  </div>
+
+  <!-- Appointment modal -->
+  <div class="modal" aria-hidden="true" role="dialog" aria-label="Запись на приём" data-modal="appointment">
+    <div class="modal__panel" role="document">
+      <div class="modal__head">
+        <h3 class="modal__title">Запись на приём</h3>
+        <button class="btn btn--ghost" type="button" data-close-modal aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="card card--soft">
+          <div class="card__top">
+            <h3>Выберите цель визита</h3>
+            <span class="chip">быстро</span>
+          </div>
+          <p>Мы соберём информацию и предложим удобные слоты.</p>
+        </div>
+
+        <div class="field" data-field="m_topic">
+          <label class="label" for="m_topic">Цель</label>
+          <select class="select" id="m_topic">
+            <option value="consult">Консультация</option>
+            <option value="treat">Лечение</option>
+            <option value="hygiene">Гигиена</option>
+            <option value="implant">Имплантация</option>
+            <option value="ortho">Ортодонт</option>
+          </select>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="field" data-field="m_name">
+            <label class="label" for="m_name">Имя</label>
+            <input class="input" id="m_name" placeholder="Ваше имя" autocomplete="name" />
+            <div class="error">Введите имя.</div>
+          </div>
+          <div class="field" data-field="m_phone">
+            <label class="label" for="m_phone">Телефон</label>
+            <input class="input" id="m_phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" />
+            <div class="error">Проверьте телефон.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="m_time">Удобное время</label>
+          <select class="select" id="m_time">
+            <option>Сегодня, вечер</option>
+            <option>Завтра, утро</option>
+            <option>Завтра, день</option>
+            <option>Завтра, вечер</option>
+            <option>Любое время</option>
+          </select>
+        </div>
+
+        <p class="section__sub" id="modalStatus" role="status" aria-live="polite" style="margin:0;"></p>
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn" type="button" data-close-modal>Отмена</button>
+        <button class="btn btn--primary" type="button" id="modalSubmit">✅ Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======================
+    // Helpers
+    // ======================
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    function lockScroll(lock){
+      document.documentElement.style.overflow = lock ? 'hidden' : '';
+      document.body.style.overflow = lock ? 'hidden' : '';
+    }
+
+    function smoothScrollTo(hash){
+      const el = document.querySelector(hash);
+      if(!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 74;
+      window.scrollTo({ top: y, behavior:'smooth' });
+    }
+
+    // ======================
+    // Sticky nav active state
+    // ======================
+    const navLinks = $$('.nav a');
+    const sections = ['#services','#doctors','#prices','#reviews','#faq','#contact']
+      .map(id => document.querySelector(id))
+      .filter(Boolean);
+
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const id = '#' + e.target.id;
+        navLinks.forEach(a => {
+          a.removeAttribute('aria-current');
+          if(a.getAttribute('href') === id) a.setAttribute('aria-current','page');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0.01 });
+
+    sections.forEach(s => io.observe(s));
+
+    // ======================
+    // Drawer
+    // ======================
+    const drawer = $('[data-drawer]');
+    const openDrawerBtn = $('[data-open-drawer]');
+    const closeDrawerBtn = $('[data-close-drawer]');
+    const drawerLinks = $$('[data-drawer-link]');
+
+    function openDrawer(){
+      drawer.setAttribute('aria-hidden','false');
+      lockScroll(true);
+      // focus first link
+      setTimeout(()=> drawerLinks[0]?.focus(), 0);
+    }
+    function closeDrawer(){
+      drawer.setAttribute('aria-hidden','true');
+      lockScroll(false);
+      openDrawerBtn?.focus();
+    }
+
+    openDrawerBtn?.addEventListener('click', openDrawer);
+    closeDrawerBtn?.addEventListener('click', closeDrawer);
+    drawer?.addEventListener('click', (e)=>{
+      if(e.target === drawer) closeDrawer();
+    });
+    drawerLinks.forEach(a => a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const href = a.getAttribute('href');
+      closeDrawer();
+      if(href?.startsWith('#')) smoothScrollTo(href);
+    }));
+
+    // ======================
+    // Smooth scroll for all anchor links
+    // ======================
+    document.addEventListener('click', (e)=>{
+      const a = e.target.closest('a[href^="#"]');
+      if(!a) return;
+      const href = a.getAttribute('href');
+      if(!href || href === '#') return;
+      e.preventDefault();
+      smoothScrollTo(href);
+    });
+
+    // ======================
+    // Modal
+    // ======================
+    const modal = $('[data-modal="appointment"]');
+    const openModalBtns = $$('[data-open-modal="appointment"]');
+    const closeModalBtns = $$('[data-close-modal]');
+    const modalSubmit = $('#modalSubmit');
+
+    function openModal(){
+      modal.setAttribute('aria-hidden','false');
+      lockScroll(true);
+      setTimeout(()=> $('#m_name')?.focus(), 0);
+    }
+    function closeModal(){
+      modal.setAttribute('aria-hidden','true');
+      lockScroll(false);
+      // return focus to last opener if possible
+      (window.__lastOpener || openModalBtns[0])?.focus?.();
+    }
+
+    openModalBtns.forEach(btn => btn.addEventListener('click', ()=>{
+      window.__lastOpener = btn;
+      openModal();
+    }));
+    closeModalBtns.forEach(btn => btn.addEventListener('click', closeModal));
+    modal?.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        if(drawer?.getAttribute('aria-hidden') === 'false') closeDrawer();
+        if(modal?.getAttribute('aria-hidden') === 'false') closeModal();
+      }
+    });
+
+    // ======================
+    // Reviews slider
+    // ======================
+    const track = $('[data-track]');
+    const prevBtn = $('[data-prev]');
+    const nextBtn = $('[data-next]');
+    const dots = $$('.dot');
+    let index = 0;
+
+    function setSlide(i){
+      const count = track.children.length;
+      index = (i + count) % count;
+      track.style.transform = `translateX(${-index * 100}%)`;
+      dots.forEach((d, di)=> d.setAttribute('aria-current', di === index ? 'true' : 'false'));
+    }
+    prevBtn?.addEventListener('click', ()=> setSlide(index - 1));
+    nextBtn?.addEventListener('click', ()=> setSlide(index + 1));
+    dots.forEach(d => d.addEventListener('click', ()=> setSlide(parseInt(d.dataset.dot,10) || 0)));
+
+    // swipe (mobile)
+    let startX = null;
+    track?.addEventListener('touchstart', (e)=>{ startX = e.touches[0].clientX; }, {passive:true});
+    track?.addEventListener('touchend', (e)=>{
+      if(startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if(Math.abs(dx) > 45){
+        setSlide(index + (dx < 0 ? 1 : -1));
+      }
+    }, {passive:true});
+
+    // ======================
+    // Form validation + phone mask (simple)
+    // ======================
+    function normalizeDigits(s){ return (s || '').replace(/\D/g,''); }
+
+    function formatPhone(input){
+      // RU format: +7 (___) ___-__-__
+      let d = normalizeDigits(input.value);
+
+      // handle if user starts with 8 or 7
+      if(d.startsWith('8')) d = '7' + d.slice(1);
+      if(d.length === 0) { input.value = ''; return; }
+      if(!d.startsWith('7')) d = '7' + d;
+
+      d = d.slice(0, 11);
+      const a = d.slice(1,4);
+      const b = d.slice(4,7);
+      const c = d.slice(7,9);
+      const e = d.slice(9,11);
+
+      let out = '+7';
+      if(a) out += ` (${a}`;
+      if(a.length === 3) out += ')';
+      if(b) out += ` ${b}`;
+      if(c) out += `-${c}`;
+      if(e) out += `-${e}`;
+
+      input.value = out;
+    }
+
+    function isValidPhone(val){
+      const d = normalizeDigits(val);
+      return d.length === 11 && (d.startsWith('7') || d.startsWith('8'));
+    }
+
+    const leadForm = $('#leadForm');
+    const status = $('#formStatus');
+    const phone = $('#phone');
+
+    phone?.addEventListener('input', ()=> formatPhone(phone));
+
+    function setInvalid(fieldName, invalid){
+      const el = leadForm.querySelector(`[data-field="${fieldName}"]`);
+      if(!el) return;
+      el.classList.toggle('is-invalid', !!invalid);
+    }
+
+    leadForm?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      status.textContent = '';
+
+      const name = $('#name').value.trim();
+      const phoneVal = $('#phone').value.trim();
+
+      const badName = name.length < 2;
+      const badPhone = !isValidPhone(phoneVal);
+
+      setInvalid('name', badName);
+      setInvalid('phone', badPhone);
+
+      if(badName || badPhone){
+        status.textContent = 'Проверьте поля — подсветили, что исправить.';
+        return;
+      }
+
+      // имитация отправки
+      status.textContent = 'Заявка отправлена ✅ Мы свяжемся с вами в ближайшее время.';
+      leadForm.reset();
+    });
+
+    // Modal form validation
+    const mName = $('#m_name');
+    const mPhone = $('#m_phone');
+    const mStatus = $('#modalStatus');
+
+    mPhone?.addEventListener('input', ()=> formatPhone(mPhone));
+
+    function setModalInvalid(fieldKey, invalid){
+      const el = modal.querySelector(`[data-field="${fieldKey}"]`);
+      if(!el) return;
+      el.classList.toggle('is-invalid', !!invalid);
+    }
+
+    modalSubmit?.addEventListener('click', ()=>{
+      mStatus.textContent = '';
+      const name = (mName.value || '').trim();
+      const phoneVal = (mPhone.value || '').trim();
+
+      const badName = name.length < 2;
+      const badPhone = !isValidPhone(phoneVal);
+
+      setModalInvalid('m_name', badName);
+      setModalInvalid('m_phone', badPhone);
+
+      if(badName || badPhone){
+        mStatus.textContent = 'Заполните имя и телефон — и мы подтвердим время.';
+        return;
+      }
+
+      mStatus.textContent = 'Готово ✅ Мы свяжемся для подтверждения.';
+      // optional: copy to main form (UX)
+      $('#name').value = name;
+      $('#phone').value = phoneVal;
+      closeModal();
+      smoothScrollTo('#contact');
+    });
+
+    // ======================
+    // Year
+    // ======================
+    $('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
